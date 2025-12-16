@@ -3,6 +3,9 @@ from fastmcp import FastMCP
 import sqlite3
 import os
 from datetime import datetime
+import json
+
+from sortedcontainers.sortedlist import identity
 
 # Portable: Works across Windows, macOS, and Linux without requiring environment variables
 DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
@@ -47,8 +50,9 @@ def add_expense(description: str, amount: float, category: str, subcategory: str
         """, (description, amount, category, subcategory, datetime.now().strftime('%Y-%m-%d'), note, now, now))
         last_id = cursor.lastrowid
         conn.commit()
-    
+
     return {"status": "OK", "id": last_id}
+
 
 # list all the expenses
 @mcp.tool
@@ -67,7 +71,23 @@ def list_expenses():
         return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
+@mcp.resource("info://server")
+def server_info() -> str:
+    """ Return server information """
+    info = {
+        "name": "Expense Tracker",
+        "version": "1.0",
+        "description": "A basic MCP server from tracking expenses",
+        "author": "Rohit P",
+
+    }
+    return json.dumps(info)
+
+# this is for local mcp server
+# if __name__ == "__main__":
+#     mcp.run()
 
 
+# for remote server
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(transport="http",host="localhost",port=8080)
