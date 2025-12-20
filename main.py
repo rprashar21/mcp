@@ -37,7 +37,7 @@ async def init_db():
 
 
 # initilise the db
-asyncio.run(init_db())
+init_db()
 
 
 # add expense method

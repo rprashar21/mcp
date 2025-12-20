@@ -72,7 +72,8 @@ For local development and testing with Claude Desktop:
 uv run python main.py
 ```
 
-This runs the server using **stdio** transport, which communicates via standard input/output. This is the standard way MCP servers communicate with clients like Claude Desktop.
+This runs the server using **stdio** transport, which communicates via standard input/output. 
+This is the standard way MCP servers communicate with clients like Claude Desktop.
 
 ### Remote MCP Server (HTTP)
 
